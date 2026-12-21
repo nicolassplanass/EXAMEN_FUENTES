@@ -115,7 +115,12 @@ pacientes_analiticas_inner
 ncol(pacientes_analiticas_inner)
 nrow(pacientes_analiticas_inner)
 ```
-Inner join tiene `r ncol(pacientes_analiticas_inner)` columnas y `r nrow(pacientes_analiticas_inner)`, mientras que la del left join (pacientes_analiticas) tiene `r ncol(pacientes_analiticas)` columnas y `r nrow(pacientes_analiticas)` filas.
+Inner join tiene `r ncol(pacientes_analiticas_inner)` columnas y `r nrow(pacientes_analiticas_inner)`, mientras que la del left join (pacientes_analiticas) tiene `r ncol(pacientes_analiticas)` columnas y `r nrow(pacientes_analiticas)` 
+
+### 3.2 
+a) Debido a que el left join lo que hace es quedarse con TODAS las columnas y filas  de la tabla izquierda, obviando las de la derecha, en este caso analiticas, donde vemmos que el inner join tiene 74 filas y que el left join tiene 77 filas.
+b) Porque hay pacientes con más de una analítica.
+c) Son aquellos pacientes que tienen algún atributo con NA, ya que en la unión el join une por coincidencia, y en caso de NA , solo aparecen en el full outer join, en el resto, los desprecia (elimina), a no ser que tenga que unir y aparezca NA.
 ## Including Plots
 
 You can also embed plots, for example:
