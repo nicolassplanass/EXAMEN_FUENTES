@@ -1,0 +1,127 @@
+---
+title: "Examen de Convocatoria FFDD-Web Semántica"
+author: '"Nicolás Planas García"'
+date: "2026-12-21"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Pregunta 2 : Importación de datos
+### Pregunta 2.1 
+```{r}
+#Librerías a usar
+library(tidyverse)
+library(jsonlite)
+library(tidyjson)
+
+```
+
+```{r}
+##Pacientes
+pacientes = fromJSON("INPUT/DATA/pacientes.json", simplifyVector = FALSE)
+
+```
+
+```{r}
+##tipo atributos
+pacientes_tipo <- pacientes %>%
+  spread_all()%>%
+  gather_object()%>%
+  json_types()%>%
+  count(name,type)
+pacientes_tipo
+```
+No hay arrays, es decir, datos anidados con este código.
+
+```{r}
+pacientes <- pacientes %>%
+  spread_all()
+pacientes
+```
+¿ Cuantos pacientes hay?
+40 pacientes
+
+```{r}
+nrow(pacientes)
+```
+### Pregunta 2.2
+VALORES NO VÁLIDOS = ALGÚN PARÁMETRO NEGATIVO
+VALORES ND = NA 
+```{r}
+analiticas = read_delim("INPUT/DATA/analiticas.csv", delim = ";")
+analiticas
+```
+
+Columnas con valores ausentes o no válidos: glucos y hemoglobina
+Cambio hemoglobina a double.
+Antes quito los ND, y los valores no válidos.
+```{r}
+analiticas$hemoglobina <- ifelse(
+  analiticas$hemoglobina == "ND",NA,
+  analiticas$hemoglobina
+)
+analiticas$glucosa <- ifelse(
+  analiticas$glucosa < 0, NA,
+  analiticas$glucosa
+  
+)
+analiticas$hemoglobina <- as.double(analiticas$hemoglobina)
+
+analiticas
+```
+
+```{r}
+sum(is.na(analiticas))
+```
+5 en analiticas
+```{r}
+sum(is.na(analiticas$paciente_id))
+```
+```{r}
+sum(is.na(analiticas$visita))
+```
+```{r}
+sum(is.na(analiticas$glucosa))
+```
+```{r}
+sum(is.na(analiticas$colesterol))
+```
+```{r}
+sum(is.na(analiticas$hemoglobina))
+```
+
+##Pregunta 3 
+###Pregunta 3.1
+UNIÓN
+```{r}
+pacientes_analiticas <- pacientes%>%
+  left_join(analiticas, by= c("id_paciente" = "paciente_id"))
+pacientes_analiticas
+```
+
+```{r}
+nrow(pacientes_analiticas)
+ncol(pacientes_analiticas)
+```
+```{r}
+pacientes_analiticas_inner <- pacientes%>%
+  inner_join(analiticas, by= c("id_paciente" = "paciente_id"))
+pacientes_analiticas_inner
+```
+```{r}
+ncol(pacientes_analiticas_inner)
+nrow(pacientes_analiticas_inner)
+```
+Inner join tiene `r ncol(pacientes_analiticas_inner)` columnas y `r nrow(pacientes_analiticas_inner)`, mientras que la del left join (pacientes_analiticas) tiene `r ncol(pacientes_analiticas)` columnas y `r nrow(pacientes_analiticas)` filas.
+## Including Plots
+
+You can also embed plots, for example:
+
+```{r pressure, echo=FALSE}
+plot(pressure)
+```
+
+Note that the `echo = FALSE` parameter was added to the code chunk to prevent printing of the R code that generated the plot.
