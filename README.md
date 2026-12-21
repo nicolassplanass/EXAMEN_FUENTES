@@ -1,4 +1,6 @@
 # EXAMEN_FUENTES
-Examen de Fuentes de Datos y Web Semántica realizado por Nicolás Planas García
+##Examen de Fuentes de Datos
+###Realizado por Nicolás Planas García.
+###Etructura:
+- Carpeta INPUT : Tiene una carpeta DATA donde están el .json y .csv
 
-En la carpeta INPUT encontramos los datos del examen, dentro de una carpeta DATA
